@@ -27,6 +27,11 @@ export interface SOPStep {
   sizes: ('small' | 'medium' | 'large')[];
   subsections: Subsection[];
   tips?: string[];
+  tipsBySize?: {
+    small?: string[];
+    medium?: string[];
+    large?: string[];
+  };
 }
 
 export type DocumentSize = 'small' | 'medium' | 'large';

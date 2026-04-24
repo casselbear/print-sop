@@ -80,6 +80,7 @@ const ContentArea: React.FC<ContentAreaProps> = ({
     .filter(sub => sub.checklist.length > 0);
 
   const displayDescription = step.descriptions ? (step.descriptions[selectedSize] ?? step.description) : step.description;
+  const displayTips = step.tipsBySize?.[selectedSize] ?? step.tips;
 
   return (
     <div className="flex-1 flex justify-center items-start min-h-screen pt-48 pb-32 overflow-x-hidden">
@@ -144,7 +145,7 @@ const ContentArea: React.FC<ContentAreaProps> = ({
                 </div>
               ))}
 
-              {step.tips && step.tips.length > 0 && (
+              {displayTips && displayTips.length > 0 && (
                 <div className="liquid-glass rounded-[2.5rem] p-12 text-left border border-white">
                   <div className="flex items-center gap-4 mb-8">
                     <div className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center shadow-lg shadow-accent/20">
@@ -153,7 +154,7 @@ const ContentArea: React.FC<ContentAreaProps> = ({
                     <span className="text-sm font-bold uppercase tracking-[0.2em] text-gray-400 font-sans">Pro Tips</span>
                   </div>
                   <ul className="space-y-8">
-                    {step.tips.map((tip, idx) => (
+                    {displayTips.map((tip, idx) => (
                       <li key={idx} className="flex gap-5 items-start text-base font-semibold leading-relaxed text-gray-500">
                         <div className="w-2 h-2 rounded-full bg-accent mt-2.5 shrink-0" />
                         {tip}

@@ -170,10 +170,16 @@ export const sopData: SOPStep[] = [
         ]
       }
     ],
-    tips: [
-      'Don’t go too large-scale with scripts unless you are extremely confident.',
-      'Script problem-solving examples: fraction glyphs, dimension ordering (WxLxH), simultaneous image resizing.'
-    ]
+    tipsBySize: {
+      medium: [
+        'Don’t go too large-scale with scripts unless you are extremely confident.',
+        'Script problem-solving examples: fraction glyphs, dimension ordering (WxLxH), simultaneous image resizing.'
+      ],
+      large: [
+        'Don’t go too large-scale with scripts unless you are extremely confident.',
+        'Script problem-solving examples: fraction glyphs, dimension ordering (WxLxH), simultaneous image resizing.'
+      ]
+    }
   },
   {
     id: 'prep-print',
