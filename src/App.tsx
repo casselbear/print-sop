@@ -47,6 +47,9 @@ export default function App() {
     const data: { [stepId: string]: boolean } = {};
 
     const isItemComplete = (item: any): boolean => {
+      // If item is not for this size, it's "complete" (doesn't block)
+      if (item.sizes && !item.sizes.includes(selectedSize)) return true;
+      
       // Check current item
       if (item.required && !checklistStates[item.id]) return false;
       
@@ -59,13 +62,17 @@ export default function App() {
     };
 
     filteredSteps.forEach(step => {
-      const allRequiredChecked = step.subsections.every(sub => 
-        sub.checklist.every(item => isItemComplete(item))
-      );
+      const allRequiredChecked = step.subsections
+        .filter(sub => !sub.sizes || sub.sizes.includes(selectedSize))
+        .every(sub => 
+          sub.checklist
+            .filter(item => !item.sizes || item.sizes.includes(selectedSize))
+            .every(item => isItemComplete(item))
+        );
       data[step.id] = allRequiredChecked;
     });
     return data;
-  }, [filteredSteps, checklistStates]);
+  }, [filteredSteps, checklistStates, selectedSize]);
 
   const totalProgress = useMemo(() => {
     const completedCount = Object.values(stepCompletionData).filter(Boolean).length;

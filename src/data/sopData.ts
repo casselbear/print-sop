@@ -70,6 +70,9 @@ export const sopData: SOPStep[] = [
     order: 5,
     title: 'Determine Your File Structure',
     description: 'Use the Cb project folder structure.',
+    descriptions: {
+      small: ''
+    },
     sizes: ['small', 'medium', 'large'],
     subsections: [
       {
