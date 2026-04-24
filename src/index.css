@@ -1,0 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://use.typekit.net/fqx0pnz.css');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "ivyjournal", serif;
+  --color-accent: #00a9e6;
+}
+
+@layer base {
+  body {
+    @apply bg-[#fafafa] text-gray-900 antialiased;
+  }
+}
+
+.liquid-glass {
+  @apply bg-white/60 backdrop-blur-xl border border-white/40 shadow-[0_8px_32px_rgba(0,0,0,0.05)];
+}
+
+.liquid-glass-accent {
+  @apply bg-accent/10 backdrop-blur-md border border-accent/20;
+}
